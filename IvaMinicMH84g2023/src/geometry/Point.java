@@ -31,6 +31,10 @@ public class Point {
 			int dy = y - p.getY();
 			return Math.sqrt(dx*dx + dy*dy);
 		}
+		public double contains(int ,int y) {
+			return this.x == x && this.y== y;
+		}
+		
 		@Override
 		public String toString() {
 			//return String.format("(%s,%s) " , x,y);

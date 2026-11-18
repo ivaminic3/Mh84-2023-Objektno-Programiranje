@@ -3,8 +3,8 @@ package geometry;
 public class Circle {
 
 
-	private int radius;
-	private Point center;
+	protected int radius;
+	protected Point center;
 	private boolean selected;
 	
 	public Circle() {
@@ -26,6 +26,16 @@ public class Circle {
 	public double circumference() {
 		return 2*radius*Math.PI;
 		
+	}
+	public boolean contains(int x, int y) {
+		double distance = Math.sqrt(
+				
+		        Math.pow(x - center.getX(), 2) +
+		        Math.pow(y - center.getY(), 2));
+		return distance <= radius+2;
+	}
+	public boolean contains(Point click) {
+		return contains(click.getX(), click.getY());
 	}
 	
 	@Override

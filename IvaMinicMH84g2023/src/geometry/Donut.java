@@ -1,0 +1,57 @@
+package geometry;
+
+public class Donut extends Circle {
+	
+	private int innerRadius;
+	private boolean selected;
+	
+public Donut() {
+	
+	
+	super();
+}
+public Donut(Point center, int radius, int innerRadius)
+{
+	super(radius, center);
+	this.innerRadius =innerRadius;
+
+
+}
+public Donut (Point center, int radius, int innerRadius, boolean selected) {
+	
+	super(center, radius, innerRadius);
+	this.selected=selected;
+	
+}
+
+@Override 
+public double area () {
+	return super.area() - innerRadius*innerRadius*Math.PI;
+
+}
+@Override
+public boolean contains(int x, int y) {
+	Point click = new Point(x, y);
+	return super.contains(x, y) && center.distance(click) >= innerRadius;
+	
+}
+@Override
+public String toString(){
+	return super.toString() + ", innerRadius: " + innerRadius;
+}
+@Override
+public boolean equals(Object o) {
+	if(o instanceof Donut) {
+		Donut temp=(Donut)o;
+		if(radius == temp.getRadius() && innerRadius== temp.getInnerRadius()) {
+			return true;
+		}
+	}
+	
+}
+public int getInnerRadius() {
+	return innerRadius;
+}
+public void setInnerRadius(int innerRadius) {
+	this.innerRadius = innerRadius;
+}
