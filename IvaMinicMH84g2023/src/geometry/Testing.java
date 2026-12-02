@@ -1,5 +1,6 @@
 package geometry;
-
+import java.util.ArrayList;
+import java.util.Collections;
 public class Testing {
 
 	public static void main(String[] args) {
@@ -68,9 +69,21 @@ public class Testing {
 		
 		/*p1.equals(r1);
 		p1.equals(p2);
-		p1.equals(ob);
-		*/ 
+		p1.equals(ob);*/
+		 
 		
-	}
-
-}
+	
+		
+//		VEZBE 7
+		l1.setEndPoint(new Point(50,50));
+//		System.out.println(l1);
+		l1.moveBy(-50, -30);
+//		System.out.println(l1);
+		
+//		System.out.println(p1);
+//		System.out.println(p2);
+//		System.out.println(p1.compareTo(p2));
+		
+		ArrayList<Point> points = new ArrayList<Point>();
+		
+}}

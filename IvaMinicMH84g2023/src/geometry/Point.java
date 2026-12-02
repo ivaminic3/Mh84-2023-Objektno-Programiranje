@@ -1,10 +1,14 @@
 package geometry;
 
-public class Point {
+import java.awt.Graphics;
+
+public class Point extends Shape{
 
 		private int x;
 		private int y;
-		private boolean selected;
+		
+	
+	//	private boolean selected;
 		//polimorfizam isto ponosanja ne raylicite nacine
 		//konstruktori su na vrhu klase, nemaju povratni tip podatka
 		//implicitno podrayumjecvani konstruktor, ne mora eksplicitno da se navodi ako postoje drugi konstruktori
@@ -31,16 +35,36 @@ public class Point {
 			int dy = y - p.getY();
 			return Math.sqrt(dx*dx + dy*dy);
 		}
-		public double contains(int ,int y) {
-			return this.x == x && this.y== y;
+		@Override 
+		public void moveTo(int x, int y) {
+			this.x = x;
+			this.y = y;
 		}
-		
+		 
 		@Override
-		public String toString() {
-			//return String.format("(%s,%s) " , x,y);
+		public void moveBy(int byX, int byY) {
+			x += byX;
+			y += byY;
+		}
+		@Override
+		public boolean contains(int x, int y) {
 			
+			
+		return distance(new Point(x,y)) <= 2;
+			
+		}
+		@Override
+		public String toString() {//return String.format("(%s,%s) " , x,y);
 			return "(" + x + "," + y +")";
-			
+		}
+		@Override
+		public int compareTo(Shape o) {
+			if(o instanceof Point) {
+				Point temp = (Point) o;
+				return (int) (distance(new Point(0, 0)) - temp.distance(new Point(0,0)));			
+				}
+			return 0;
+		
 		}
 		
 		@Override 
@@ -63,9 +87,9 @@ public class Point {
 			return y;
 		}//vraca celobrojnu vrijednost
 		
-		public boolean isSelected() {
-			return selected;
-		}//vraca true ili false
+//		public boolean isSelected() {
+//		return selected;
+//		}//vraca true ili false
 		
 		public void setX(int x) {
 			this.x = x; // diferenciramo atribut od parametra sa this.
@@ -75,10 +99,13 @@ public class Point {
 		public void setY(int y) {
 			this.y = y;
 		}
-		
-		public void setSelected() {  
-			this.selected = selected;
+		@Override
+		public void draw(Graphics g) {
+			// TODO Auto-generated method stub
+			
 		}
+		
+	
 
 	//zadatak 3 i zadaci za samostalni rad za domacii
 }

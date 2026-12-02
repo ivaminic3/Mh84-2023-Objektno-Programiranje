@@ -1,6 +1,8 @@
 package geometry;
 
-public class Circle {
+import java.awt.Graphics;
+
+public class Circle extends Shape{
 
 
 	protected int radius;
@@ -11,6 +13,7 @@ public class Circle {
 		
 		
 	}
+	
 	public Circle(int radius, Point center) {
 		this.radius=radius;
 		this.center=center;
@@ -27,6 +30,8 @@ public class Circle {
 		return 2*radius*Math.PI;
 		
 	}
+	@Override
+	
 	public boolean contains(int x, int y) {
 		double distance = Math.sqrt(
 				
@@ -42,7 +47,10 @@ public class Circle {
 	public String toString() {
 		return String.format("(%s,%s) -> (%s)" , center.getX(), center.getY(), radius); 
 	}
+	
+
 	public double area() {
+		System.out.println("Pozvana je area iz Circle-a");
 		return Math.PI*radius*radius;
 	}
 
@@ -60,6 +68,33 @@ public class Circle {
 
 	public void setCenter(Point center) {
 		this.center = center;
+	}
+
+	@Override
+	public void moveTo(int x, int y) {
+		center.moveTo(x, y);
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		center.moveBy(byX, byY);
+		
+	}
+
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Circle) {
+			Circle temp = (Circle) o;
+			return (int) (area() - temp.area());
+		}
+		return 0;
+	}
+
+	@Override
+	public void draw(Graphics g) {
+		// TODO Auto-generated method stub
+		
 	}
 	
 }

@@ -1,6 +1,8 @@
 package geometry;
 
-public class Line {
+import java.awt.Graphics;
+
+public class Line extends Shape{
 	private Point startPoint;
 	private Point endPoint;
 	private boolean selected;
@@ -47,6 +49,39 @@ public class Line {
 	}
 	public void setSelected(boolean selected) {
 		this.selected = selected;
+	}
+	@Override
+	public void moveTo(int x, int y) {
+		// metoda bez implmentacije
+		
+	}
+	@Override
+	public void moveBy(int byX, int byY) {
+		// TODO Auto-generated method stub
+		startPoint.moveBy(byX, byY);
+		endPoint.moveBy(byX, byY);
+		
+	}
+	@Override
+	public int compareTo(Shape o) {
+		if( o instanceof Line) {
+			Line temp = (Line) o;
+			return (int) (length() - temp.length());
+		}
+		return 0;
+	}
+	@Override
+	public boolean contains(int x, int y) {
+		Point click = new Point(x,y);
+		return (length() - (startPoint.distance(click) + endPoint.distance(click))) <= 2;
+		
+		
+		
+	}
+	@Override
+	public void draw(Graphics g) {
+		// TODO Auto-generated method stub
+		
 	}
 	
 	

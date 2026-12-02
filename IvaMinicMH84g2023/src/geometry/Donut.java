@@ -13,19 +13,20 @@ public Donut() {
 public Donut(Point center, int radius, int innerRadius)
 {
 	super(radius, center);
-	this.innerRadius =innerRadius;
+	this.innerRadius = innerRadius;
 
 
 }
 public Donut (Point center, int radius, int innerRadius, boolean selected) {
 	
-	super(center, radius, innerRadius);
+	super();
 	this.selected=selected;
 	
 }
 
 @Override 
 public double area () {
+	System.out.println("Pozvana je area iz Donuta");
 	return super.area() - innerRadius*innerRadius*Math.PI;
 
 }
@@ -42,16 +43,20 @@ public String toString(){
 @Override
 public boolean equals(Object o) {
 	if(o instanceof Donut) {
-		Donut temp=(Donut)o;
-		if(radius == temp.getRadius() && innerRadius== temp.getInnerRadius()) {
+		Donut temp = (Donut)o;
+		if(radius == temp.getRadius() && innerRadius == temp.getInnerRadius()) {
+			
 			return true;
 		}
-	}
 	
+	}
+	return false;
 }
 public int getInnerRadius() {
 	return innerRadius;
 }
 public void setInnerRadius(int innerRadius) {
 	this.innerRadius = innerRadius;
+}
+
 }
