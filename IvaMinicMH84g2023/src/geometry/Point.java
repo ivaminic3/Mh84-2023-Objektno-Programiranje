@@ -74,10 +74,9 @@ public class Point {
 		
 		public void setY(int y) {
 			this.y = y;
-			
 		}
 		
-		public void setSelected() {
+		public void setSelected() {  
 			this.selected = selected;
 		}
 
