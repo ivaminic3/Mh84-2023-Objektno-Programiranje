@@ -93,10 +93,5 @@ public class Circle extends Shape {
 		return 0;
 	}
 
-	@Override
-	public void draw(Graphics g) {
-		// TODO Auto-generated method stub
-
-	}
 
 }
