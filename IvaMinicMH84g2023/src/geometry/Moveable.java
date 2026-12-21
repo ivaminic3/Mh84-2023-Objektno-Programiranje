@@ -6,3 +6,4 @@ public interface Moveable {
 
 	void moveBy(int byX, int byY);
 }
+//testing git
