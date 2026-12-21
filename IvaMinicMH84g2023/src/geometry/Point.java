@@ -114,11 +114,7 @@ public class Point extends Shape {
 		this.y = y;
 	}
 
-	@Override
-	public void draw(Graphics g) {
-		// TODO Auto-generated method stub
-
-	}
+	
 
 	// zadatak 3 i zadaci za samostalni rad za domacii
 }
